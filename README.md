@@ -129,6 +129,21 @@ adding it permanently to the web server.
 The metric, grouping and colour style can be changed directly on the web page.
 
 
+## Perfetto view
+
+`perfetto.php` shows a dataset as tables and charts, with the same datasets, groups and colour schemes as the pie and
+bar charts:
+
+  - any `resources.json`: all the modules in one table (sort, search, filter by group), and the totals per group;
+  - the files written by `perfetto_metrics.py` of the [CMSSW profiling tools](https://gitlab.cern.ch/wredjeb/cmssw-profiling)
+    (`*_circles.json`) also have the analysis of a [Perfetto](https://perfetto.dev) trace of the job: GPU time,
+    kernel launches, copies and allocations per module as extra metrics (also available in the pie and bar charts),
+    and a `perfetto` section, ignored by the other pages, with the GPU kernels, the host-GPU copies, the
+    allocations, the memory vs time, the throughput and the event latency.
+
+Click a module for its kernels, copies and allocations, or a group for its modules.
+
+
 # Working with JSON files
 
 While the JSON files produces by the `FastTimerService` can be visualised
